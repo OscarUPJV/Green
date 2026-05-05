@@ -278,11 +278,15 @@ select:focus {
   text-align: center !important;
  }
 
+.panel-header {
+  margin-bottom: 12px;
+}
+
 .panel-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 4px;
 }
 
 .panel-title svg {
@@ -294,6 +298,13 @@ select:focus {
   margin: 0;
   font-size: 1rem;
   letter-spacing: 0;
+}
+
+.panel-subtitle {
+  margin: 0 0 0 26px;
+  color: #65717b;
+  font-size: 0.86rem;
+  line-height: 1.35;
 }
 
 .correlations {

@@ -222,7 +222,11 @@ function DashboardPage({
       </section>
 
       <section className="chart-grid">
-        <ChartPanel icon={BarChart3} title="Temperature et carbone">
+        <ChartPanel
+          icon={BarChart3}
+          title="Temperature locale et carbone national"
+          subtitle={`Temperature mesuree a ${filters.city} ; intensite carbone de la zone electrique ${filters.zone}.`}
+        >
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -237,7 +241,11 @@ function DashboardPage({
           </ResponsiveContainer>
         </ChartPanel>
 
-        <ChartPanel icon={Factory} title="Production electrique">
+        <ChartPanel
+          icon={Factory}
+          title="Production electrique nationale"
+          subtitle={`Mix electrique et demande pour la zone electrique ${filters.zone}.`}
+        >
           <ResponsiveContainer width="100%" height={320}>
             <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -343,7 +351,6 @@ function DetailsPage({
                 <th>Pression</th>
                 <th>Vent</th>
                 <th>Direction</th>
-                <th>Carbone</th>
               </tr>
             </thead>
             <tbody>
@@ -360,12 +367,11 @@ function DetailsPage({
                     <td>{item.weather.pressureHpa ?? "-"} hPa</td>
                     <td>{item.weather.windSpeedKmh ?? "-"} km/h</td>
                     <td>{formatWindDirection(item.weather.windDirection)}</td>
-                    <td>{item.carbon.carbonIntensityGco2Kwh ?? "-"} gCO2/kWh</td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="11" className="empty-table">
+                  <td colSpan="10" className="empty-table">
                     Aucune mesure pour cette journee.
                   </td>
                 </tr>
@@ -407,13 +413,16 @@ function Metric({ icon: Icon, label, value }) {
   );
 }
 
-function ChartPanel({ icon: Icon, title, children }) {
+function ChartPanel({ icon: Icon, title, subtitle, children }) {
   return (
     <section className="panel">
-      <div className="panel-title">
-        <Icon size={18} />
-        <h2>{title}</h2>
-      </div>
+      <header className="panel-header">
+        <div className="panel-title">
+          <Icon size={18} />
+          <h2>{title}</h2>
+        </div>
+        {subtitle && <p className="panel-subtitle">{subtitle}</p>}
+      </header>
       {children}
     </section>
   );
