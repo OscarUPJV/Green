@@ -16,6 +16,8 @@ Les mesures sont liees a un lieu et a un horodatage. MySQL permet de representer
 
 La colonne `mesure.date_time` correspond au moment ou l'utilisateur clique sur `Collecter`. Elle ne reprend pas directement l'horodatage des APIs externes, car celui-ci peut rester identique pendant une heure et empecherait de conserver plusieurs collectes manuelles dans la meme heure.
 
+La table `lieu` represente la ville utilisee pour la meteo locale. Les indicateurs carbone, energie et production stockes avec la mesure correspondent a la zone electrique nationale `FR`.
+
 ## Ensoleillement estime
 
 L'ensoleillement n'est pas stocke dans une colonne dediee. Il est deduit de `indicateurs_meteo.nebulosite_categorie`.

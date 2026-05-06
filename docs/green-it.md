@@ -6,9 +6,9 @@ Le projet adopte une demarche de sobriete numerique en limitant la precision des
 
 - Temperature stockee en entier Celsius.
 - Temperature ressentie stockee en entier Celsius.
-- Humidite stockee en pourcentage entier.
-- Pluie stockee en millimetres arrondis au dixieme.
-- Couverture nuageuse stockee en pourcentage entier.
+- Humidite stockee en categorie.
+- Pluie stockee en categorie.
+- Couverture nuageuse stockee en categorie.
 - Ensoleillement estime a partir de la nebulosite, afin d'eviter un appel API supplementaire.
 - Direction du vent convertie en 8 directions.
 - Pression conservee en entier hPa, car elle est deja fournie avec une precision raisonnable.
@@ -31,5 +31,5 @@ Le frontend reste leger :
 
 - pas d'appel direct aux APIs externes ;
 - pas de cles API exposees ;
-- pas d'auto-refresh trop frequent ;
+- pas d'auto-refresh ;
 - affichage centre sur les graphiques utiles.
