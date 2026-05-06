@@ -14,7 +14,7 @@ Le projet adopte une demarche de sobriete numerique en limitant la precision des
 - Pression conservee en entier hPa, car elle est deja fournie avec une precision raisonnable.
 - Intensite carbone stockee en entier gCO2eq/kWh.
 - Productions electriques stockees en MW entiers.
-- Pourcentages du mix electrique non stockes, car ils peuvent etre recalcules.
+- Mix electrique complet et pourcentages non stockes, car le dashboard n'affiche que les productions utiles.
 - Demande energetique stockee en MW entier quand elle est disponible.
 
 ## Declenchement de la collecte

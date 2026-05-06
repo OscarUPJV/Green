@@ -7,7 +7,7 @@ Le projet collecte des donnees meteo pour des villes francaises via OpenWeather,
 ## Objectifs
 
 - Collecter des donnees meteo depuis OpenWeather.
-- Collecter l'intensite carbone et le mix electrique depuis Electricity Maps.
+- Collecter l'intensite carbone et certaines productions electriques depuis Electricity Maps.
 - Collecter la demande electrique nationale depuis RTE Eco2Mix.
 - Stocker les mesures dans une base MySQL.
 - Afficher un dashboard web leger.
@@ -92,7 +92,7 @@ La collecte utilise :
 - Electricity Maps `power-breakdown/latest` pour les productions par source quand l'acces API le permet ;
 - RTE Eco2Mix pour la demande electrique nationale.
 
-Les pourcentages du mix electrique ne sont pas stockes, car ils peuvent etre recalcules a partir des productions en MW.
+Le mix electrique complet et les pourcentages ne sont pas stockes. Le projet conserve seulement les productions en MW utiles au dashboard.
 
 ## Demarche Green IT
 
@@ -105,7 +105,7 @@ Exemples :
 - pluie stockee en categories ;
 - direction du vent convertie en 8 directions ;
 - intensite carbone stockee en entier ;
-- pourcentages du mix electrique non stockes car recalculables ;
+- mix electrique complet et pourcentages non stockes ;
 - collecte declenchee manuellement avec le bouton `Collecter` ;
 - plusieurs collectes possibles dans la meme heure, uniquement a la demande de l'utilisateur ;
 - pas d'auto-refresh ;

@@ -1,20 +1,22 @@
-# ADR 005 - Non-stockage des pourcentages du mix electrique
+# ADR 005 - Non-stockage du mix electrique complet
 
 ## Titre
 
-Ne pas stocker les pourcentages du mix electrique
+Ne stocker que les productions utiles au dashboard
 
 ## Contexte
 
-Electricity Maps peut fournir des donnees de production electrique par source et des pourcentages de mix.
+Electricity Maps peut fournir des donnees de production electrique par source. Certaines sources, comme la biomasse, le petrole, les imports, les exports ou les valeurs inconnues, peuvent etre disponibles selon la reponse de l'API.
 
-Les pourcentages sont des donnees derivees : ils peuvent etre recalcules a partir des productions en MW. Les stocker en plus des productions creerait une redondance et augmenterait le volume de donnees conserve.
+Le dashboard n'affiche pas un mix electrique complet en pourcentages. Il affiche uniquement quelques productions utiles a la demonstration : solaire, eolien, hydraulique, nucleaire, gaz et charbon.
 
 ## Decision
 
-Le projet stocke les productions en MW entiers, mais ne stocke pas les pourcentages du mix electrique.
+Le projet stocke seulement les productions en MW utilisees par le dashboard.
 
-Si un affichage en pourcentage est necessaire, le frontend ou le backend peut les recalculer a partir des valeurs stockees.
+Le projet ne stocke pas les pourcentages du mix electrique et ne pretend pas pouvoir recalculer le mix officiel complet, car toutes les sources disponibles dans l'API ne sont pas conservees.
+
+Des parts relatives peuvent etre calculees uniquement sur les sources stockees, si un affichage simplifie est necessaire.
 
 ## Statut
 
@@ -22,8 +24,8 @@ Accepte
 
 ## Consequences
 
-- Les donnees redondantes sont evitees.
-- Les pourcentages peuvent etre recalcules si necessaire.
+- Le projet conserve uniquement les donnees utiles a l'interface actuelle.
 - Le volume stocke reste limite.
 - Le schema de base de donnees reste plus simple.
-- Le frontend doit recalculer les pourcentages s'il doit afficher un mix en parts relatives.
+- Le dashboard ne permet pas de reconstruire le mix electrique officiel complet.
+- Si l'application doit afficher un mix complet plus tard, il faudra ajouter explicitement les sources manquantes.
